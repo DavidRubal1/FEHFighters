@@ -1,6 +1,6 @@
 #include "src/classes/player.h"
 #include "math.h"
-#include "src/data/animationData.h"
+#include "src/data/animationProperties.h"
 // constructor for player. Assigns each movement and attack key, starting position, player color,
 // constructs player hitbox object, constructs the four attack objects with ID, size and position offset,
 // and constructs the animator objects that will play the player's animations
@@ -146,11 +146,11 @@ void player::playAnimations(){
         }
     }
 
-    animationProperties currentAnimationProperties = animationPropertiesLookup(currentAnimationType);
+    animationProperties currentAnimationProperties = animator::animationPropertiesLookup(currentAnimationType);
 
     // play double jump animation
     if(doubleJumpUsed){
-        doubleJumpAnimator.playAnimation(animationPropertiesLookup(DOUBLE_JUMP), doubleJumpX, doubleJumpY);
+        doubleJumpAnimator.playAnimation(animator::animationPropertiesLookup(DOUBLE_JUMP), doubleJumpX, doubleJumpY);
     }else{
         // resets the animator when player gets double jump back
         doubleJumpAnimator.resetTimers();
@@ -165,7 +165,7 @@ void player::playAnimations(){
 
         if(!playerAnimator.isAnimationOver() || currentAttack->getAttackType() != playerAnimator.getAnimationType()){
             currentAnimationType = currentAttack->getAttackType();
-            currentAnimationProperties = animationPropertiesLookup(currentAnimationType);  
+            currentAnimationProperties = animator::animationPropertiesLookup(currentAnimationType);  
             if(currentAttack->getCurrentFrame() != playerAnimator.getAnimationTime()){
                 
                 currentAttack->setCurrentFrame(playerAnimator.getAnimationTime());

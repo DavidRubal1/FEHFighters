@@ -1,3 +1,4 @@
+#pragma once
 #include "src/data/gameData.h"
 #include "FEHImages.h"
 class screenManager{

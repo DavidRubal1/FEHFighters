@@ -2,7 +2,7 @@
 #include "timer.h"
 #include "FEHImages.h"
 #include "src/data/actionData.h"
-#include "src/data/animationData.h"
+#include "src/data/animationProperties.h"
 // class and all functions written by David Rubal
 class animator{
     public:
@@ -15,6 +15,7 @@ class animator{
         // directionless
         int playAnimation(animationProperties properties, int posX, int posY);
         void resetTimers();
+        static animationProperties animationPropertiesLookup(action type);
     private:
         int type = -1;
         int color, direction = -2;

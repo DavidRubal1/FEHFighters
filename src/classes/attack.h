@@ -21,6 +21,7 @@ class attack {
         attackProperties getProperties();
         int getCurrentFrame();
         void setCurrentFrame(int i);
+        static attackProperties attackPropertiesLookup(action type);
         
     private:
         // attack properties

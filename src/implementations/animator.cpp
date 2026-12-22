@@ -1,11 +1,51 @@
 #include "src/classes/animator.h"
 #include <string.h>
+#include "src/classes/attack.h"
 // Constructor, sets the color of the object to be animated
 animator::animator(int color)
 : animationTimer(64), holdTimer(64){
     this->color = color;
 }
 
+std::vector<int> createVectorWithSameElements(int size, int num){
+    std::vector<int> v(size, num);
+    return v;   
+ }
+
+animationProperties animator::animationPropertiesLookup(action type){
+    switch(type){
+        case IDLE:
+            return {"/Idle/Idle", true, type, createVectorWithSameElements(2, 30)};
+        break;
+        case CROUCH:
+            return {"/Crouch/Crouch", true, type};
+        break;
+        case DASH:
+            return {"/Dash/Dash", true, type, createVectorWithSameElements(9, 1)};
+        break;
+        case BASIC:
+            //Frame length should be overriden
+            return {"/Punch/", false, type, attack::attackPropertiesLookup(type).frameData};
+        break;
+        case KICK:
+            //Frame length should be overriden
+            return {"/Kick/", false, type, attack::attackPropertiesLookup(type).frameData};
+        break;
+        case CAST:
+            //Frame length should be overriden
+            return {"/ProjectileCast/", false, type, attack::attackPropertiesLookup(type).frameData};
+        break;
+        case PROJECTILE:
+            return {"/Projectile/", true, type};
+        break;
+
+
+        case DOUBLE_JUMP:
+            return {"/DoubleJump/doubleJumpFrame", false, type, createVectorWithSameElements(4, 1)};
+        break;
+    }
+ }
+ 
 int animator::getHoldTime(){
     return holdTimer.getCurrentTime();
 }
