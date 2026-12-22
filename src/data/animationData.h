@@ -1,4 +1,11 @@
+#pragma once
+#include <vector>
+#include "attackData.h"
+
 // struct to create types of animations for simple compatibility with the playAnimation methods above
+
+
+
 struct animationProperties{
     char fileName[32];
     bool looping; // does the animation loop

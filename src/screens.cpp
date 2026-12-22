@@ -1,12 +1,13 @@
-
-//enum pages{START, STATS, INSTRUCTIONS, CREDITS, MAIN, SINGLEPLAYER, MULTIPLAYER};
+#include "FEHImages.h"
+#include "src/data/gameData.h"
+#include "FEHLCD.h"
 
 FEHIcon::Icon standardBackBtn();
-void mainMenu(data *gameData);
-void instructions(data *gameData);
-void statsScreen(data *gameData);
-void credits(data *gameData);
-void modeSelect(data *gameData);
+void mainMenu(gameData *gameData);
+void instructions(gameData *gameData);
+void statsScreen(gameData *gameData);
+void credits(gameData *gameData);
+void modeSelect(gameData *gameData);
 
 
 FEHIcon::Icon standardBackBtn(){
@@ -15,7 +16,7 @@ FEHIcon::Icon standardBackBtn(){
     return backBtn;
 }
 
- void mainMenu(data *gameData){
+ void mainMenu(gameData *gameData){
 
     // start button object, breaks to gameplay
     FEHIcon::Icon startBtn;
@@ -60,7 +61,7 @@ FEHIcon::Icon standardBackBtn(){
     
  }
 
- void instructions(data *gameData){
+ void instructions(gameData *gameData){
 
     FEHIcon::Icon backBtn = standardBackBtn();
 
@@ -93,7 +94,7 @@ FEHIcon::Icon standardBackBtn(){
  
 
  
-void statsScreen(data *gameData){
+void statsScreen(gameData *gameData){
     FEHIcon::Icon backBtn = standardBackBtn();
     gameData->MenuArt.Draw(0,0);
     LCD.SetFontScale(1.5);
@@ -119,7 +120,7 @@ void statsScreen(data *gameData){
  }
 
 
- void credits(data *gameData){
+ void credits(gameData *gameData){
     FEHIcon::Icon backBtn = standardBackBtn();
     gameData->MenuArt.Draw(0,0);
     LCD.SetFontScale(1.5);
@@ -143,7 +144,7 @@ void statsScreen(data *gameData){
     while(!(LCD.Touch(&x,&y) && backBtn.Pressed(x, y, 0))) {};
  }
 
- void modeSelect(data *gameData){
+ void modeSelect(gameData *gameData){
     FEHIcon::Icon backBtn = standardBackBtn();
     gameData->MenuArt.Draw(0,0);
 

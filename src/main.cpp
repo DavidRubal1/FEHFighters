@@ -1,22 +1,13 @@
-#include <stdio.h>
+
 #include "FEHLCD.h"
 #include "FEHUtility.h"
 #include "FEHKeyboard.h"
 #include "FEHImages.h"
-#include <math.h>
-#include <vector>
 #include <string>
-#include "data/data.h"
-#include "data/attackData.h"
-#include "data/animationData.h"
-#include "timer.h"
-#include "hitbox.h"
-#include "animator.h" // uses timer.h
-#include "attack.h" // uses hitbox.h and animation.h
-#include "projectile.h"
-#include "moveset.h"
-#include "player.h" // uses hitbox.h, attack.h, and animation.h
-#include "screens.h"
+#include "data/gameData.h"
+#include "classes/timer.h"
+#include "classes/player.h"
+#include "classes/screenManager.h" 
 
 // Team G25-26
 // David Rubal and Charlie Limbert
@@ -27,7 +18,7 @@ int main()
 {
     int frameTimeMilliseconds = 16; // time between frames in milliseconds
     // variables to keep track of wins and games
-    data gameData;
+    gameData gameData;
     //Menu Objects
     /* menu coded by David Rubal*/
 
@@ -35,10 +26,10 @@ int main()
 
     // program loop, never exit
     while(1){
-   
+   screenManager menu;
     // menu proper loop, allows for user to return back to the menu after 
     // selecting play but without selecting a mode
-    mainMenu(&gameData);
+    menu.mainMenu(&gameData);
 
     /* written by David Rubal*/
     // create both player objects

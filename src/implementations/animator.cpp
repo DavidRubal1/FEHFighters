@@ -1,26 +1,5 @@
-
-// class and all functions written by David Rubal
-class animator{
-    public:
-        animator(int color);
-        int getHoldTime();
-        int getAnimationTime();
-        bool isAnimationOver();
-        action getAnimationType();
-        int playAnimation(animationProperties properties, int posX, int posY, int direction);
-        // directionless
-        int playAnimation(animationProperties properties, int posX, int posY);
-        void resetTimers();
-    private:
-        int type = -1;
-        int color, direction = -2;
-        animationProperties currentAnimation;
-        char baseFilePath[64] = "./graphics/Animations";
-        timer animationTimer;
-        timer holdTimer;
-        FEHImage drawAnimation;
-};
-
+#include "src/classes/animator.h"
+#include <string.h>
 // Constructor, sets the color of the object to be animated
 animator::animator(int color)
 : animationTimer(64), holdTimer(64){

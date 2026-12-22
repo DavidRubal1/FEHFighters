@@ -1,3 +1,7 @@
+#pragma once
+#include "src/data/actionData.h"
+#include <vector>
+
 struct attackProperties{
     // how much damage the attack deals
     float damage;
@@ -65,5 +69,6 @@ attackProperties attackPropertiesLookup(action type){
                 {true}
             };
         break;
+        
     }
 }

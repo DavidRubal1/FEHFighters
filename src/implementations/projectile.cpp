@@ -1,16 +1,8 @@
-class projectile : public attack{
-    public:
-        projectile(action type, int hitHeight, int hitLength, int offsetX, int offsetY, float velX, int color);
-        void playProjectileAnimation();
-        void updateProjectilePosition();
-        float getXVelocity();
-    private:
-        // projectile speed variables
-        float velocityX;
-        float velocityY;
-        animator projectileAnimator;
+#include "src/classes/projectile.h"
+#include "src/classes/attack.h"
+#include "src/data/animationData.h"
+#include "src/data/actionData.h"
 
-};
 
 // projectile constructor
 projectile::projectile(action type, int hitHeight, int hitLength, int offsetX, int offsetY, float velX, int color)
